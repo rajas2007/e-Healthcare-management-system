@@ -1,0 +1,6 @@
+build/
+# Runtime data: never commit real patient data, accounts or backups
+data/
+backups/
+*.dat
+*.tmp
