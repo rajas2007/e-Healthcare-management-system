@@ -1,28 +1,32 @@
 # E-Healthcare Management System
 
-Desktop C++ healthcare management application with a Qt 6 Widgets GUI
-(no terminal window), layered OOP backend, PBKDF2-HMAC-SHA256 authentication,
-and persistent `.dat` file storage.
+Desktop C++ healthcare management application with a native Windows (Win32) GUI
+(no terminal window), a console frontend, layered OOP backend, PBKDF2-HMAC-SHA256
+authentication, and persistent `.dat` file storage. Compiles directly with 32-bit
+MinGW (`C:/MinGW/bin/g++.exe`) with zero external libraries.
 
 ## Build and run
 
 ### Build & launch desktop GUI
 
 ```powershell
-C:/msys64/mingw64/bin/g++.exe -std=c++17 -Wall -Wextra -Wpedantic -mwindows `
-  -IC:/msys64/mingw64/include/qt6 `
-  -IC:/msys64/mingw64/include/qt6/QtWidgets `
-  -IC:/msys64/mingw64/include/qt6/QtGui `
-  -IC:/msys64/mingw64/include/qt6/QtCore `
-  src/main.cpp -o build/ehealthcare.exe -lQt6Widgets -lQt6Gui -lQt6Core
+C:/MinGW/bin/g++.exe -Wall -Wextra -Wpedantic -mwindows -static-libgcc -static-libstdc++ `
+  src/main.cpp -o build/ehealthcare.exe -lcomctl32 -lgdi32
 
 .\build\ehealthcare.exe
+```
+
+### Build & run console version
+
+```powershell
+C:/MinGW/bin/g++.exe -Wall -Wextra -Wpedantic src/cli_main.cpp -o build/ehealthcare_cli.exe
+.\build\ehealthcare_cli.exe
 ```
 
 ### Build & run backend tests
 
 ```powershell
-C:/msys64/mingw64/bin/g++.exe -std=c++98 -Wall -Wextra -Wpedantic tests/tests.cpp -o build/ehc_tests.exe
+C:/MinGW/bin/g++.exe -Wall -Wextra -Wpedantic tests/tests.cpp -o build/ehc_tests.exe
 .\build\ehc_tests.exe
 ```
 
@@ -40,8 +44,8 @@ C:/msys64/mingw64/bin/g++.exe -std=c++98 -Wall -Wextra -Wpedantic tests/tests.cp
 - `src/validation.cpp` — entity, username, and password validators
 - `src/security.cpp` — RBAC permissions, pure C++ PBKDF2-HMAC-SHA256, `AuthenticationService`
 - `src/services.cpp` — `PatientService`, `DoctorService`, `AppointmentService`, `RecordService`, `PrescriptionService`, `BillingService`, `ReportService`, `DataService`
-- `src/ui.cpp` — Qt 6 Widgets desktop interface (`HealthcareWindow`)
-- `src/main.cpp` — desktop GUI entry point
+- `src/main.cpp` — native Win32 desktop GUI entry point
+- `src/cli_main.cpp` — console entry point
 - `tests/tests.cpp` — automated backend unit & integration tests
 - `data/` — `.dat` data files (default data folder)
 - `.vscode/` — VS Code IntelliSense and build/test/run tasks

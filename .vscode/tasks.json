@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": 2.0.0,
   "tasks": [
     {
       "label": "Build eHealthcare",
@@ -8,7 +8,7 @@
       "args": [
         "-NoProfile",
         "-Command",
-        "New-Item -ItemType Directory -Force -Path '${workspaceFolder}/build' | Out-Null; & 'C:/msys64/mingw64/bin/g++.exe' -std=c++17 -Wall -Wextra -Wpedantic -mwindows -IC:/msys64/mingw64/include/qt6 -IC:/msys64/mingw64/include/qt6/QtWidgets -IC:/msys64/mingw64/include/qt6/QtGui -IC:/msys64/mingw64/include/qt6/QtCore '${workspaceFolder}/src/main.cpp' -o '${workspaceFolder}/build/ehealthcare.exe' -lQt6Widgets -lQt6Gui -lQt6Core"
+        "New-Item -ItemType Directory -Force -Path '${workspaceFolder}/build' | Out-Null; & 'C:/MinGW/bin/g++.exe' -Wall -Wextra -Wpedantic -mwindows -static-libgcc -static-libstdc++ '${workspaceFolder}/src/main.cpp' -o '${workspaceFolder}/build/ehealthcare.exe' -lcomctl32 -lgdi32"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -28,7 +28,7 @@
       "args": [
         "-NoProfile",
         "-Command",
-        "New-Item -ItemType Directory -Force -Path '${workspaceFolder}/build' | Out-Null; & 'C:/msys64/mingw64/bin/g++.exe' -std=c++98 -Wall -Wextra -Wpedantic '${workspaceFolder}/tests/tests.cpp' -o '${workspaceFolder}/build/ehc_tests.exe'; if ($LASTEXITCODE -eq 0) { & '${workspaceFolder}/build/ehc_tests.exe' }"
+        "New-Item -ItemType Directory -Force -Path '${workspaceFolder}/build' | Out-Null; & 'C:/MinGW/bin/g++.exe' -Wall -Wextra -Wpedantic '${workspaceFolder}/tests/tests.cpp' -o '${workspaceFolder}/build/ehc_tests.exe'; if ($LASTEXITCODE -eq 0) { & '${workspaceFolder}/build/ehc_tests.exe' }"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
